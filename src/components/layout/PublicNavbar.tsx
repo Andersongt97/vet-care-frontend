@@ -2,16 +2,16 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import {
   CalendarPlus,
   ClipboardList,
-  LayoutDashboard,
   Menu,
   X,
-  HeartPulse,
 } from 'lucide-react';
+import { FaInstagram, FaTiktok, FaWhatsapp } from 'react-icons/fa';
 
 const links = [
   { href: '/', label: 'Inicio' },
@@ -35,34 +35,117 @@ export default function PublicNavbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-vet-border bg-white shadow-sm">
-      <div className="bg-vet-dark px-4 py-2 text-center text-xs font-medium text-white">
-        Atención veterinaria · Cuidamos a quienes más amas
-      </div>
+      
+    <div className="bg-gradient-to-r from-sky-500 to-blue-700 text-white">
+      <div className="mx-auto max-w-7xl px-4 py-2 lg:px-8 flex flex-wrap items-center justify-between gap-3">
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 lg:px-8">
+        <span className="text-xs font-medium">
+          Atención veterinaria · Cuidamos a quienes más amas
+        </span>
+
+        <div className="flex items-center gap-4">
+          <span className="hidden sm:inline text-xs">
+            Síguenos:
+          </span>
+
+          <a
+            href="https://www.instagram.com/poker.petspa?psln=dTE1bzFvdTBqYml6"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram de POKER-VET"
+            className="hover:text-vet-accent transition-colors"
+          >
+            <FaInstagram size={19} />
+          </a>
+
+          <a
+            href="https://www.tiktok.com/@poker.petspa?_r=1&_t=ZS-9BNlXAP7ISU"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="TikTok de POKER-VET"
+            className="hover:text-vet-accent transition-colors"
+          >
+            <FaTiktok size={19} />
+          </a>
+
+          <a
+            href=" "
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Whatsapp de POKER-VET"
+            className="hover:text-vet-accent transition-colors"
+          >
+            <FaWhatsapp size={19} />
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+
+
+<div className="mx-auto flex max-w-[1500px] min-h-[95px] xl:min-h-[155px] items-center justify-between gap-3 px-4 py-3 lg:px-8">
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="flex shrink-0 items-center gap-2"
+          className="flex shrink-0 items-center gap-3 xl:gap-4"
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-vet-primary text-white">
-            <HeartPulse size={24} />
-          </span>
-          <span className="text-xl font-extrabold text-vet-dark">
-            VetCare
-          </span>
+          
+<Image
+  src="/logo-poker-vet.png"
+  alt="POKER-VET Animal World II"
+  width={140}
+  height={140}
+  priority
+  className=" 
+    h-[76px] w-[76px]
+    sm:h-[100px] sm:w-[100px]
+    xl:h-[140px] xl:w-[140px]
+    rounded-full
+    object-contain
+    shrink-0
+  "
+/>
+
+
+<div className="flex flex-col min-w-0">
+  <span className="
+    text-lg
+    sm:text-xl
+    xl:text-2xl
+    font-black
+    tracking-tight
+    text-vet-primary
+    whitespace-nowrap
+  ">
+    POKER-VET
+  </span>
+
+  <span className="
+    text-xs
+    sm:text-sm
+    xl:text-base
+    font-bold
+    text-vet-dark
+    whitespace-nowrap
+  ">
+    Animal World II
+  </span>
+</div>
+
+
         </Link>
 
         <nav
           aria-label="Navegación principal"
-          className="hidden items-center gap-5 xl:flex"
+          className="hidden items-center gap-4 2xl:gap-6 xl:flex"
         >
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               aria-current={isActive(link.href) ? 'page' : undefined}
-              className={`text-sm font-semibold transition-colors ${
+              className={`text-base 2xl:text-lg font-bold whitespace-nowrap transition-colors ${
                 isActive(link.href)
                   ? 'text-vet-primary'
                   : 'text-vet-muted hover:text-vet-primary'
@@ -73,7 +156,7 @@ export default function PublicNavbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 xl:flex">
+        <div className="hidden shrink-0 items-center gap-2 2xl:gap-3 xl:flex">
           <Link
             href="/mis-citas"
             className="flex items-center gap-2 rounded-xl border border-vet-border px-3 py-2.5 text-sm font-semibold hover:bg-vet-light"
@@ -83,16 +166,8 @@ export default function PublicNavbar() {
           </Link>
 
           <Link
-            href="/admin"
-            className="flex items-center gap-2 text-sm font-medium text-vet-muted hover:text-vet-primary"
-          >
-            <LayoutDashboard size={17} />
-            Administración
-          </Link>
-
-          <Link
             href="/agendar-cita"
-            className="flex items-center gap-2 rounded-xl bg-vet-primary px-4 py-3 text-sm font-bold text-white hover:bg-vet-dark"
+            className="flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-vet-primary px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-vet-dark"
           >
             <CalendarPlus size={18} />
             Agendar cita
@@ -152,14 +227,6 @@ export default function PublicNavbar() {
             Consultar mis citas
           </Link>
 
-          <Link
-            href="/admin"
-            onClick={() => setOpen(false)}
-            className="flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold"
-          >
-            <LayoutDashboard size={18} />
-            Administración de tienda
-          </Link>
         </nav>
       )}
     </header>

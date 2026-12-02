@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Search, Filter, RefreshCw, Eye } from 'lucide-react';
-import { storageService } from '@/services/storageService';
+import { storageService } from '@/app/servicios/storageService';
 import { Appointment, AppointmentStatus } from '@/types';
 
 export default function AppointmentsAdminPage() {

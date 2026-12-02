@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Plus, Minus, Layers, AlertTriangle } from 'lucide-react';
-import { storageService } from '@/services/storageService';
+import { storageService } from '@/app/servicios/storageService';
 import { Product, InventoryMovement } from '@/types';
 
 export default function InventoryAdminPage() {

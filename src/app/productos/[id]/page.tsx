@@ -12,7 +12,7 @@ export default function ProductDetailPage() {
   const product = INITIAL_PRODUCTS.find((p) => p.id === id) || INITIAL_PRODUCTS[0];
 
   const whatsappMsg = encodeURIComponent(
-    `Hola VetCare Demostración, estoy interesado en adquirir el producto: ${product.name} (SKU: ${product.sku}). ¿Tienen disponibilidad en sede?`
+    `Hola POKER-VET, estoy interesado en el producto: ${product.name} (SKU: ${product.sku}). ¿Tienen disponibilidad?`
   );
   const whatsappUrl = `https://wa.me/573000000000?text=${whatsappMsg}`;
 

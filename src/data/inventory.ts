@@ -11,6 +11,6 @@ export const INITIAL_INVENTORY_MOVEMENTS: InventoryMovement[] = [
     quantity: 15,
     reason: 'Reabastecimiento de proveedor',
     date: '2026-11-01 10:30',
-    user: 'Admin VetCare'
+    user: 'Admin POKER-VET'
   }
 ];

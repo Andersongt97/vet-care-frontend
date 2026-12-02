@@ -18,8 +18,21 @@ export default function ServiciosPage() {
             <h3 className="text-xl font-bold text-vet-text">{s.name}</h3>
             <p className="text-xs text-vet-muted leading-relaxed">{s.description}</p>
             <div className="pt-2 flex justify-between items-center border-t border-vet-border/60">
-              <span className="text-xs text-vet-muted">Desde: <strong className="text-vet-text text-sm">{formatPrice(s.priceEstimate)}</strong></span>
-              <Link href={`/agendar-cita?servicio=${s.id}`} className="px-4 py-2 bg-vet-primary text-white text-xs font-bold rounded-xl">Agendar</Link>
+              <span className="text-xs text-vet-muted">Desde: <strong className="text-vet-text text-sm">{s.priceEstimate > 0
+  ? formatPrice(s.priceEstimate)
+  : 'Consultar tarifa'}{formatPrice(s.priceEstimate)}</strong></span>
+              <Link
+  href={
+    ['petshop', 'medicamentos'].includes(s.id)
+      ? '/productos'
+      : `/agendar-cita?servicio=${s.id}`
+  }
+  className="px-4 py-2 bg-vet-primary text-white text-xs font-bold rounded-xl"
+>
+  {['petshop', 'medicamentos'].includes(s.id)
+    ? 'Ver productos'
+    : 'Agendar'}
+</Link>
             </div>
           </div>
         ))}

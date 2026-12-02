@@ -5,16 +5,15 @@ import { Check, Calendar as CalendarIcon, MapPin, User, Stethoscope, Clock, Chec
 import { INITIAL_BRANCHES } from '@/data/branches';
 import { INITIAL_SERVICES } from '@/data/services';
 import { INITIAL_VETERINARIANS } from '@/data/veterinarians';
-import { storageService } from '@/services/storageService';
+import { storageService } from '@/app/servicios/storageService';
 
 export default function BookingWizardPage() {
   const [step, setStep] = useState<number>(1);
   const [selectedBranch, setSelectedBranch] = useState(INITIAL_BRANCHES[0].id);
-  const [selectedService, setSelectedService] = useState(INITIAL_SERVICES[0].id);
+  const [selectedService, setSelectedService] = useState('consulta-general');
   const [selectedVet, setSelectedVet] = useState(INITIAL_VETERINARIANS[0].id);
-  const [date, setDate] = useState('2026-10-29');
+  const [date, setDate] = useState(() => new Date().toLocaleDateString('en-CA'));
   const [time, setTime] = useState('10:00');
-
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [customerEmail, setCustomerEmail] = useState('');
@@ -56,7 +55,7 @@ export default function BookingWizardPage() {
 
   if (submitted) {
     const summaryText = encodeURIComponent(
-      `Hola VetCare, solicito confirmación para cita médica:\n` +
+      `Hola POKER-VET Animal World II, solicito confirmación para una cita veterinaria:\n` +
       `- Cliente: ${customerName}\n` +
       `- Mascota: ${petName} (${petSpecies})\n` +
       `- Servicio: ${serviceObj?.name}\n` +
@@ -88,7 +87,7 @@ export default function BookingWizardPage() {
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center w-full py-3.5 px-6 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all"
         >
-          Enviar Resumen por WhatsApp (Simulado)
+          Solicitar confirmación por WhatsApp
         </a>
       </div>
     );
@@ -148,7 +147,9 @@ export default function BookingWizardPage() {
               <Stethoscope className="w-5 h-5 mr-2 text-vet-primary" /> Paso 2: Selecciona el Servicio
             </h2>
             <div className="grid md:grid-cols-2 gap-4">
-              {INITIAL_SERVICES.map((s) => (
+              {INITIAL_SERVICES
+  .filter((s) => !['petshop', 'medicamentos'].includes(s.id))
+  .map((s) => (
                 <div
                   key={s.id}
                   onClick={() => setSelectedService(s.id)}

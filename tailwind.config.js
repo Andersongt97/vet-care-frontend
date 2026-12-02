@@ -9,10 +9,12 @@ module.exports = {
     extend: {
       colors: {
         vet: {
-          primary: '#16856B',
-          dark: '#105B4D',
-          light: '#E8F5EF',
-          bg: '#F7F9F7',
+          primary: '#1D4eD8',
+          dark: '#1E40AF',
+          light: '#E0F2FE',
+          sky: '#388DF8',
+          accent: '#00B7AD',
+          bg: '#F8FBFF',
           white: '#FFFFFF',
           text: '#202B27',
           muted: '#6B7771',

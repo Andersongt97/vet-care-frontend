@@ -13,12 +13,11 @@ export default function HomePage() {
   return (
     <div className="space-y-20 pb-20">
       {/* Hero Section Principal */}
-      <section className="relative bg-gradient-to-b from-vet-light/60 via-vet-bg to-vet-bg border-b border-vet-border overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 grid lg:grid-cols-12 gap-12 items-center">
-          
-          <div className="lg:col-span-7 space-y-6">
+      <section className="relative bg-gradient-to-br from-sky-100 via-white to-blue-100 border-b border-vet-border overflow-hidden">               
+        <div className="max-w-[1750px] mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+          <div className="lg:col-span-5 space-y-6 min-w-0">
             <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-vet-primary border border-vet-primary/20 shadow-sm">
-              <ShieldCheck className="w-4 h-4 text-vet-primary" />
+              <ShieldCheck className="w-4 h-4 text-vet-accent" />
               <span>Red Hospitalaria Certificada en Alta Médica</span>
             </div>
 
@@ -27,7 +26,7 @@ export default function HomePage() {
             </h1>
 
             <p className="text-base sm:text-lg text-vet-muted max-w-2xl leading-relaxed">
-              Diagnóstico de alta precisión, urgencias 24/7 y especialistas en dermatología, cardiología y ortopedia para acompañar a tu mascota en cada etapa de su vida.
+              En POKER-VET brindamos atención veterinaria, consultas, vacunación, desparasitación, exámenes, peluquería, spa y productos para el bienestar de tus mascotas.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
@@ -63,27 +62,42 @@ export default function HomePage() {
           </div>
 
           {/* Imagen de Portada y Tarjetas Flotantes */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative aspect-4/5 rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+          
+          {/* Mascotas animadas POKER-VET */}
+          <div className="lg:col-span-7 relative flex items-center w-full min-w-0">
+
+            <div
+              className="
+                relative
+                w-full
+                aspect-[3/1]
+                rounded-3xl
+                overflow-hidden
+                bg-sky-100
+                border-4
+                border-white
+                shadow-2xl
+                transition-transform
+                duration-500
+                hover:scale-[1.02]
+              "
+            >
               <img
-                src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&q=80&w=1000"
-                alt="Consulta Veterinaria Profesional"
-                className="w-full h-full object-cover"
+                src="/poker-vet-mascotas.gif"
+                alt="Mascotas animadas POKER-VET Animal World II"
+                className="
+                  absolute
+                  inset-0
+                  w-full
+                  h-full
+                  object-contain
+                  object-center
+                "
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
             </div>
 
-            {/* Badge de Satisfacción Flotante */}
-            <div className="absolute -bottom-6 -left-6 bg-white p-5 rounded-2xl shadow-xl border border-vet-border flex items-center space-x-4 max-w-xs">
-              <div className="p-3 bg-vet-light rounded-xl text-vet-primary">
-                <Star className="w-6 h-6 fill-current text-amber-500" />
-              </div>
-              <div>
-                <p className="font-extrabold text-vet-text text-sm">+15,000 Pacientes</p>
-                <p className="text-xs text-vet-muted">Valoración promedio 4.9/5 por propietarios</p>
-              </div>
-            </div>
           </div>
+
 
         </div>
       </section>
@@ -163,7 +177,12 @@ export default function HomePage() {
               <div className="p-6 pt-0 border-t border-vet-border/50 flex items-center justify-between mt-4">
                 <div>
                   <span className="text-[10px] uppercase font-bold text-vet-muted block">Precio Estimado</span>
-                  <span className="text-base font-extrabold text-vet-text">{formatPrice(service.priceEstimate)}</span>
+                  
+                <span className="text-base font-extrabold text-vet-text">
+                  {service.priceEstimate > 0
+                    ? formatPrice(service.priceEstimate)
+                    : 'Consultar tarifa'}
+                </span>
                 </div>
                 <Link
                   href={`/agendar-cita?servicio=${service.id}`}

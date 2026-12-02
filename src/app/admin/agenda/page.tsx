@@ -5,7 +5,7 @@ import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
-import { storageService } from '@/services/storageService';
+import { storageService } from '@/app/servicios/storageService';
 import { Appointment } from '@/types';
 
 export default function AgendaCalendarPage() {

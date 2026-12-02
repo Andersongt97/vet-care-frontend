@@ -4,8 +4,11 @@ import PublicNavbar from '@/components/layout/PublicNavbar';
 import PublicFooter from '@/components/layout/PublicFooter';
 
 export const metadata: Metadata = {
-  title: 'VetCare - Red Hospitalaria Veterinaria',
-  description: 'Aplicación web de gestión veterinaria',
+  title: 'POKER-VET | Animal World II',
+  description: 'Consultorio veterinario POKER-VET Animal World II. Servicios, agendamiento de citas, cuidado de mascotas y Petshop.',
+  icons: {
+    icon: '/logo-poker-vet.png',
+  },
 };
 
 export default function RootLayout({

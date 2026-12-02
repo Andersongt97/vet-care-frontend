@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { LayoutDashboard, Calendar, ClipboardList, Package, Layers, MapPin, Users, LogOut, ShieldAlert } from 'lucide-react';
-import { storageService } from '@/services/storageService';
+import { storageService } from '@/app/servicios/storageService';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -12,10 +13,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/admin/citas', label: 'Gestión Citas', icon: ClipboardList },
     { href: '/admin/agenda', label: 'Agenda / Calendario', icon: Calendar },
-    { href: '/admin/productos', label: 'Catálogo Admin', icon: Package },
     { href: '/admin/inventario', label: 'Inventario Sede', icon: Layers },
-    { href: '/admin/sedes', label: 'Sedes', icon: MapPin },
-    { href: '/admin/veterinarios', label: 'Equipo Médico', icon: Users },
   ];
 
   return (
@@ -23,11 +21,22 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Sidebar Desktop */}
       <aside className="w-64 bg-white border-r border-vet-border flex flex-col justify-between hidden md:flex shrink-0">
         <div className="p-6 space-y-6">
-          <Link href="/admin" className="flex items-center space-x-2">
-            <div className="w-8 h-8 rounded-lg bg-vet-primary flex items-center justify-center text-white font-extrabold text-sm">
-              VC
+          <Link href="/admin" className="flex items-center gap-3">
+            <Image
+              src="/logo-poker-vet.png"
+              alt="POKER-VET"
+              width={48}
+              height={48}
+              className="object-contain"
+            />
+            <div className="flex flex-col">
+              <span className="font-bold text-vet-text text-lg">
+                POKER-VET
+              </span>
+              <span className="text-xs text-vet-muted">
+                Administración
+              </span>
             </div>
-            <span className="font-bold text-vet-text text-lg">VetCare Admin</span>
           </Link>
 
           <nav className="space-y-1">

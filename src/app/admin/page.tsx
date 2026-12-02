@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Calendar, CheckCircle2, Clock, AlertCircle, TrendingUp, Users, ArrowRight } from 'lucide-react';
-import { storageService } from '@/services/storageService';
+import { storageService } from '@/app/servicios/storageService';
 import { Appointment } from '@/types';
 
 export default function AdminDashboardPage() {
